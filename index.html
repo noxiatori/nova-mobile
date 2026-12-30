@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06152f">
+  <meta name="description" content="NOVA, ton assistant personnel futuriste.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/nova-192.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>NOVA Mobile</title>
+</head>
+<body>
+  <div class="stars"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>NOVA</strong><small>ASSISTANT PERSONNEL</small></div></div>
+      <div class="clock" id="clock">--:--</div>
+    </header>
+
+    <section class="view active" id="homeView">
+      <div class="hero">
+        <div class="orb-wrap"><div class="orb"><div class="orb-core"></div></div></div>
+        <p class="eyebrow">SYSTÈME EN LIGNE</p>
+        <h1>Bonjour, je suis <span>NOVA</span>.</h1>
+        <p class="subline">Que puis-je faire pour toi ?</p>
+      </div>
+
+      <div class="chat-card">
+        <div class="chat-head"><span class="status-dot"></span> Conversation <span class="demo-tag">MODE DÉMO</span></div>
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="bubble nova"><b>NOVA</b><p>Bonjour ! Je suis prêt. Tu peux m'écrire ou utiliser le microphone.</p></div>
+        </div>
+        <form id="chatForm" class="composer">
+          <input id="messageInput" type="text" autocomplete="off" placeholder="Écris à NOVA..." aria-label="Message à NOVA">
+          <button class="mic-btn" id="micBtn" type="button" aria-label="Dicter un message">🎙</button>
+          <button class="send-btn" type="submit" aria-label="Envoyer">➤</button>
+        </form>
+        <p class="notice">Version de démarrage : le moteur IA sera connecté plus tard de façon sécurisée.</p>
+      </div>
+    </section>
+
+    <section class="view" id="notesView">
+      <div class="section-title"><p class="eyebrow">ESPACE PERSONNEL</p><h2>Mes notes</h2><p>Enregistrées sur cet appareil.</p></div>
+      <form id="noteForm" class="note-form"><input id="noteInput" maxlength="500" placeholder="Écrire une note..." aria-label="Nouvelle note"><button type="submit">Ajouter</button></form>
+      <div id="notesList" class="notes-list"></div>
+    </section>
+
+    <section class="view" id="settingsView">
+      <div class="section-title"><p class="eyebrow">PERSONNALISATION</p><h2>Paramètres</h2><p>Configure ton expérience NOVA.</p></div>
+      <div class="setting-row"><div><b>Réponses vocales</b><small>Lire les réponses à voix haute</small></div><label class="switch"><input id="voiceToggle" type="checkbox" checked><span></span></label></div>
+      <div class="setting-row stacked"><div><b>Voix</b><small>Choisis une voix disponible sur ton téléphone</small></div><select id="voiceSelect"><option value="">Voix par défaut</option></select></div>
+      <div class="setting-row"><div><b>À propos</b><small>NOVA Mobile · Version 0.1</small></div><span class="pill">BÊTA</span></div>
+      <button id="installHelp" class="outline-btn" type="button">Comment installer NOVA ?</button>
+      <div id="installInstructions" class="install-instructions hidden">
+        <b>Sur Android (Chrome)</b><p>Ouvre le menu ⋮ de Chrome, puis choisis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
+        <b>Sur iPhone (Safari)</b><p>Appuie sur Partager, puis « Sur l'écran d'accueil ».</p>
+        <small>L'installation sera proposée lorsque NOVA sera hébergé sur une adresse HTTPS.</small>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button class="nav-btn active" data-view="homeView"><span>⌂</span><small>Accueil</small></button>
+      <button class="nav-btn" data-view="notesView"><span>▤</span><small>Notes</small></button>
+      <button class="nav-btn" data-view="settingsView"><span>⚙</span><small>Réglages</small></button>
+    </nav>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
