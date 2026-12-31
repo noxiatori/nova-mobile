@@ -1,2 +1,2 @@
 # nova-mobile
-Mon assistant vocal NOVA
+Mon assistant vocal NOVA IA
